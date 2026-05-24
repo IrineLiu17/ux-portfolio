@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨品牌物料规划系统 — UX 案例</title>
+<script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F3F0EA;
+  --ink:#111009;
+  --ink2:#5A554E;
+  --ink3:#9E9890;
+  --accent:#B5843A;
+  --al:#F0E4CC;
+  --rule:#D9D4CB;
+  --serif:'Noto Serif SC','Songti SC','SimSun',serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;line-height:1.75}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;height:48px;
+  background:var(--bg);border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;padding:0 2.5rem;gap:0;z-index:200;
+}
+.nav-title{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-right:auto}
+nav a{font-size:12px;color:var(--ink3);text-decoration:none;padding:4px 12px;border-radius:20px;transition:background .15s,color .15s;white-space:nowrap}
+nav a:hover{color:var(--ink)}
+nav a.active{background:var(--ink);color:var(--bg)}
+
+/* SLIDES */
+.slide{min-height:100vh;padding:80px 6vw 60px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center}
+
+/* COVER */
+#cover{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center;min-height:100vh;padding:80px 6vw 60px;border-bottom:1px solid var(--rule)}
+.cover-eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:1.2rem}
+.cover-h1{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);font-weight:400;line-height:1.2;margin-bottom:1.5rem}
+.cover-sub{font-size:14px;color:var(--ink2);max-width:380px;margin-bottom:2rem;line-height:1.7}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:2.5rem}
+.tag{font-family:var(--sans);font-size:11px;padding:4px 10px;border:1px solid var(--rule);border-radius:4px;color:var(--ink2)}
+.tag-hi{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cover-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--rule)}
+.s-num{font-family:var(--serif);font-size:2rem;color:var(--ink);line-height:1;margin-bottom:4px}
+.s-label{font-size:11px;color:var(--ink3)}
+.cover-right{display:flex;flex-direction:column;gap:12px}
+.screen-thumb{border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.screen-thumb img{width:100%;display:block}
+.ph{aspect-ratio:16/8;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:#fff}
+.ph-sm{aspect-ratio:4/3}
+.ph-label{font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:.04em;text-align:center;padding:0 1.5rem;line-height:1.6}
+.ph-label strong{display:block;color:var(--ink2);font-weight:400}
+
+/* SECTION */
+.sec-kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:.8rem}
+.sec-h{font-family:var(--serif);font-size:clamp(1.4rem,2.5vw,1.9rem);font-weight:400;line-height:1.3;margin-bottom:.6rem}
+.sec-line{font-size:13px;color:var(--ink2);max-width:560px;margin-bottom:2rem;line-height:1.7}
+
+/* HERO */
+.hero{border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#fff;box-shadow:0 4px 20px rgba(0,0,0,.07);margin-bottom:1.5rem}
+.hero img{width:100%;display:block}
+.hero.ph{aspect-ratio:16/7}
+
+/* ANNOTATION */
+.ann{font-size:12px;color:var(--accent);background:var(--al);border-left:2px solid var(--accent);padding:.5rem .9rem;border-radius:0 4px 4px 0;margin-bottom:1.5rem;line-height:1.6}
+
+/* CALLOUTS */
+.cols{display:grid;gap:10px}
+.col2{grid-template-columns:1fr 1fr}
+.col3{grid-template-columns:1fr 1fr 1fr}
+.card{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:.9rem 1rem}
+.card-num{font-family:var(--mono);font-size:9.5px;color:var(--ink3);letter-spacing:.08em;margin-bottom:.35rem}
+.card-title{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.25rem}
+.card p{font-size:12.5px;color:var(--ink2);line-height:1.6}
+
+/* SPLIT */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}
+.split-screen{border-radius:10px;overflow:hidden;border:1px solid var(--rule);background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.split-screen img{width:100%;display:block}
+.split-screen.ph{aspect-ratio:1/1}
+
+/* PILLS */
+.pill-row{display:flex;flex-wrap:wrap;gap:6px;margin:1rem 0}
+.pill{font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:5px}
+.pill::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+.pill-g{background:#E1F5EE;color:#0F6E56}
+.pill-a{background:#FAEEDA;color:#BA7517}
+.pill-b{background:#E6F1FB;color:#185FA5}
+.pill-p{background:#EEEDFE;color:#534AB7}
+
+/* DT */
+.dt{width:100%;margin:.75rem 0;border-collapse:collapse}
+.dt td{padding:9px 10px;vertical-align:top;font-size:13px;border-bottom:1px solid var(--rule)}
+.dt tr:last-child td{border-bottom:none}
+.dt .dl{font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase;white-space:nowrap;width:90px;padding-top:11px}
+.dt .dv{color:var(--ink2);line-height:1.65}
+.dt .dv strong{display:block;font-size:13px;color:var(--ink);margin-bottom:2px;font-weight:500}
+
+/* OUTCOME */
+.dark-box{background:var(--ink);color:var(--bg);border-radius:12px;padding:2.5rem 2rem;margin:1.5rem 0}
+.dark-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(243,240,234,.1)}
+.dark-num{font-family:var(--serif);font-size:2.2rem;color:#F3F0EA;line-height:1;margin-bottom:4px}
+.dark-label{font-size:11px;color:rgba(243,240,234,.4)}
+.dark-body p{font-size:13px;color:rgba(243,240,234,.65);margin-bottom:.7rem;line-height:1.65}
+.dark-body strong{color:#F3F0EA;font-weight:500}
+
+/* SCOPE */
+.scope-item{display:grid;grid-template-columns:72px 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--rule);align-items:start}
+.scope-item:last-child{border-bottom:none}
+.sbadge{font-size:10px;font-weight:500;padding:3px 8px;border-radius:4px;text-align:center;margin-top:2px}
+.s-no{background:#FCEBEB;color:#A32D2D}
+.s-def{background:#FAEEDA;color:#BA7517}
+.scope-item .dv{font-size:13px;color:var(--ink2);line-height:1.65}
+.scope-item .dv strong{display:block;color:var(--ink);font-weight:500;margin-bottom:2px}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-title">Cross-brand Material Planning System</span>
+  <a href="#cover">概览</a>
+  <a href="#problem">问题</a>
+  <a href="#model">数据模型</a>
+  <a href="#quantities">数量规划</a>
+  <a href="#status">状态机制</a>
+  <a href="#quotation">报价可见性</a>
+  <a href="#crossbrand">跨品牌视图</a>
+  <a href="#outcome">结果</a>
+</nav>
+
+<!-- COVER -->
+<section id="cover">
+  <div>
+    <div class="cover-eyebrow">UX Case Study · Enterprise Internal Tooling · 2024</div>
+    <h1 class="cover-h1">跨品牌<br>物料规划<br>系统</h1>
+    <p class="cover-sub">7 个品牌，一个共享物料池。将分散的 Excel 流程，整合为统一的规划平台。</p>
+    <div class="tag-row">
+      <span class="tag tag-hi">独立 UX 设计师</span>
+      <span class="tag">用户调研</span>
+      <span class="tag">流程梳理</span>
+      <span class="tag">系统设计</span>
+      <span class="tag">已上线投产</span>
+    </div>
+    <div class="cover-stats">
+      <div><div class="s-num">~60%</div><div class="s-label">人工步骤减少</div></div>
+      <div><div class="s-num">7</div><div class="s-label">品牌统一管理</div></div>
+      <div><div class="s-num">2</div><div class="s-label">用户群 — PO + AO</div></div>
+      <div><div class="s-num">3</div><div class="s-label">结构性问题被消除</div></div>
+    </div>
+  </div>
+  <div class="cover-right">
+    <div class="screen-thumb ph">
+      <div class="ph-label"><strong>Visibility_on_planning_across_assortment.png</strong>↑ 插入截图</div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="screen-thumb ph ph-sm">
+        <div class="ph-label"><strong>Flexibility_on_giving_Quantities.png</strong>↑ 插入</div>
+      </div>
+      <div class="screen-thumb ph ph-sm">
+        <div class="ph-label"><strong>Visibility_on_quotation_status.png</strong>↑ 插入</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem" class="slide">
+  <div class="sec-kicker">01 — 背景与问题</div>
+  <h2 class="sec-h">三个结构性失败，一个根因</h2>
+  <p class="sec-line">没有共享的数据基准。每个品牌各自为政 —— Excel、邮件、人工对数。</p>
+  <div class="cols col3">
+    <div class="card">
+      <div class="card-num">FAILURE 01</div>
+      <div class="card-title">数量碎片化</div>
+      <p>各品牌独立提报数量，无法汇总。以 7 个小采购方身份与供应商谈判，而非整体议价。</p>
+    </div>
+    <div class="card">
+      <div class="card-num">FAILURE 02</div>
+      <div class="card-title">状态不可见</div>
+      <p>报价跟进全靠人工。没有系统信号区分「被阻塞」与「进行中」，全凭邮件和电话。</p>
+    </div>
+    <div class="card">
+      <div class="card-num">FAILURE 03</div>
+      <div class="card-title">规划存在于个人</div>
+      <p>AO 的选款变更会悄悄破坏 PO 的物料数量。信息交接依赖人，而非流程。</p>
+    </div>
+  </div>
+</section>
+
+<!-- DATA MODEL -->
+<section id="model" class="slide">
+  <div class="sec-kicker">02 — 设计原则</div>
+  <h2 class="sec-h">汇总发生在平台，而不是在人</h2>
+  <p class="sec-line">第一个决策是结构性的 —— 部门嵌套在物料规格下。UI 是数据模型的可视化表达。</p>
+  <div class="hero ph">
+    <div class="ph-label" style="font-size:11px">插入完整截图<br><strong>Consolidate_components_at_the_department_level_for_each_row_.png</strong><br>MLK100 展开 → 7 条产品行，含 Dept / Article No. / Ground QTY / Need QTY 状态</div>
+  </div>
+  <div class="ann">物料规格 → 部门 → 产品。一个规格自动汇总来自多个产品的数量贡献，无需人工合并。</div>
+  <div class="cols col2">
+    <div class="card"><div class="card-title">对 AO</div><p>清楚看到哪些产品驱动哪些物料用量 —— 完全可追溯，无需查表。</p></div>
+    <div class="card"><div class="card-title">对 PO</div><p>直接获得汇总总量，不再是周五下午手动加总 Excel。</p></div>
+  </div>
+</section>
+
+<!-- QUANTITIES -->
+<section id="quantities" class="slide">
+  <div class="split">
+    <div>
+      <div class="sec-kicker">03 — 数量灵活性</div>
+      <h2 class="sec-h">两层规划逻辑，一个视图</h2>
+      <p class="sec-line">AO 按外观和颜色规划，PO 按组件和季节下单。不拆分两个页面，同一条记录承载两侧需求。</p>
+      <table class="dt">
+        <tr><td class="dl">Belief QTY</td><td class="dv"><strong>按外观 + 颜色规划</strong>直接映射 AO 的选款结构，无需转换。</td></tr>
+        <tr><td class="dl">Booking QTY</td><td class="dv"><strong>按组件 + 季节下单</strong>PO 的操作承诺 —— 同一条记录，向右滚动即可。</td></tr>
+        <tr><td class="dl">设计取舍</td><td class="dv"><strong>密度优先于简洁</strong>这是专业操作工具，不是管理看板。有意为之。</td></tr>
+      </table>
+    </div>
+    <div class="split-screen ph">
+      <div class="ph-label">插入截图<br><strong>Flexibility_on_giving_Quantities.png</strong><br>重点：Quantities 标签 —— Belief 表 + Booking 表并排</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS -->
+<section id="status" class="slide">
+  <div class="sec-kicker">04 — 状态作为核心信号</div>
+  <h2 class="sec-h">不打开任何详情，就能扫描全局</h2>
+  <p class="sec-line">五种状态，无重叠。这是系统的主要导航机制 —— 不是审计日志。</p>
+  <div class="hero ph" style="aspect-ratio:16/6">
+    <div class="ph-label" style="font-size:11px">插入完整截图<br><strong>Flexibility_on_giving_Quantities.png</strong><br>主列表 —— 5 种状态在各行清晰呈现：Need QTY / Pending Price / Offer received / Booked / Ready to book</div>
+  </div>
+  <div class="pill-row">
+    <span class="pill pill-a">Need QTY</span>
+    <span class="pill pill-b">Pending Price</span>
+    <span class="pill pill-p">Offer received</span>
+    <span class="pill pill-g">Ready to book</span>
+    <span class="pill pill-g">Booked</span>
+  </div>
+  <div class="ann">「需我处理 26 条」vs「等待他人 12 条」—— 这个拆分是架构决策，不是标签设计。人工跟进循环被结构消除，而非流程优化。</div>
+</section>
+
+<!-- QUOTATION -->
+<section id="quotation" class="slide">
+  <div class="split">
+    <div class="split-screen ph" style="aspect-ratio:3/4">
+      <div class="ph-label">插入截图<br><strong>Visibility_on_quotation_status__no_efforts_on_manual_follow-up.png</strong><br>完整详情页 —— 供应商表（CN + BD）+ 报价信息面板 + 备注</div>
+    </div>
+    <div>
+      <div class="sec-kicker">05 — 报价可见性</div>
+      <h2 class="sec-h">不再需要人工跟进</h2>
+      <p class="sec-line">所有供应商、所有产地、所有报价状态 —— 一屏呈现。每周邮件追单的循环，被结构消除。</p>
+      <table class="dt">
+        <tr><td class="dl">供应商表</td><td class="dv"><strong>多产地并排可见</strong>CN 与 BD 供应商同时展示，直接对比，无需切换标签。</td></tr>
+        <tr><td class="dl">报价信息面板</td><td class="dv"><strong>结构化元数据</strong>责任比例、下单周期、生产周期 —— 之前散落在各供应商文件中。</td></tr>
+        <tr><td class="dl">备注区域</td><td class="dv"><strong>有意保留的自由文本</strong>防止用户因边缘情况退回到邮件沟通。</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- CROSS-BRAND -->
+<section id="crossbrand" class="slide">
+  <div class="sec-kicker">06 — 跨品牌视图</div>
+  <h2 class="sec-h">管理层总览 + PO 工作界面，同一屏幕</h2>
+  <p class="sec-line">以物料规格为主对象，而非品牌。跨品类标识、最大需求归属、双层状态机制。</p>
+  <div class="hero ph" style="aspect-ratio:16/8">
+    <div class="ph-label" style="font-size:11px">插入完整截图<br><strong>Visibility_on_planning_across_assortment.png</strong><br>Master ID 行（LK1234、LK9999…）+ 跨品类标识 + 最大需求方 + 展开的子行</div>
+  </div>
+  <div class="ann">子行状态 ≠ 父行状态 —— 部分完成的进度会被显示出来，而不是被汇总隐藏。</div>
+</section>
+
+<!-- OUTCOME -->
+<section id="outcome" class="slide">
+  <div class="sec-kicker">07 — 结果与反思</div>
+  <h2 class="sec-h">发生了什么变化，以及为什么</h2>
+  <div class="dark-box">
+    <div class="dark-grid">
+      <div><div class="dark-num">~60%</div><div class="dark-label">人工步骤被消除</div></div>
+      <div><div class="dark-num">7 个品牌</div><div class="dark-label">共享同一数据层</div></div>
+      <div><div class="dark-num">3 个循环</div><div class="dark-label">结构性失败被解决</div></div>
+    </div>
+    <div class="dark-body">
+      <p><strong>汇总移交给平台</strong> —— 周期末 Excel 对账循环被消除。</p>
+      <p><strong>报价状态成为环境感知信息</strong> —— 每周人工跟单循环被消除。</p>
+      <p><strong>AO 与 PO 共享数据层</strong> —— 选款决策到物料数量的转译交接被消除。</p>
+    </div>
+  </div>
+  <div style="margin-top:2rem;padding-top:2rem;border-top:1px solid var(--rule)">
+    <div class="sec-kicker">范围决策</div>
+    <div class="scope-item"><span class="sbadge s-no">放弃</span><div class="dv"><strong>供应商沟通门户</strong>需要外部认证与供应商侧变更管理 —— 邮件已能胜任这个流程，无需替换。</div></div>
+    <div class="scope-item"><span class="sbadge s-def">延后</span><div class="dv"><strong>数量自动建议</strong>数据基础不足，无法支撑可信的建议。规划工具中一个错误的建议，造成的损害大于没有建议。</div></div>
+    <div class="scope-item"><span class="sbadge s-no">放弃</span><div class="dv"><strong>实时供应商报价接入</strong>价格是谈判结果，不是市场行情。自动接入暗示了一种在实践中不存在的精确度。</div></div>
+  </div>
+</section>
+
+<script>
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('nav a');
+const io=new IntersectionObserver(e=>{e.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))})},{rootMargin:'-25% 0px -65% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

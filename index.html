@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Irine Liu UX Portfolio - an online PDF portfolio for product and UX design work."
+    />
+    <title>Irine Liu UX Portfolio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="portfolio-page">
+      <section class="viewer-shell" aria-label="UX portfolio PDF viewer">
+        <header class="viewer-header">
+          <div>
+            <p class="eyebrow">UX Portfolio</p>
+            <h1>Irine Liu</h1>
+          </div>
+
+          <div class="actions" aria-label="Portfolio actions">
+            <a class="button secondary" href="./assets/irine-liu-ux-portfolio.pdf" target="_blank" rel="noopener">
+              Open PDF
+            </a>
+            <a class="button" href="./assets/irine-liu-ux-portfolio.pdf" download>
+              Download
+            </a>
+          </div>
+        </header>
+
+        <div class="pdf-frame">
+          <object
+            data="./assets/irine-liu-ux-portfolio.pdf#view=FitH"
+            type="application/pdf"
+            aria-label="Irine Liu UX portfolio PDF"
+          >
+            <div class="fallback">
+              <h2>PDF preview is not available in this browser.</h2>
+              <p>You can still open the portfolio in a new tab or download it directly.</p>
+              <a class="button" href="./assets/irine-liu-ux-portfolio.pdf" target="_blank" rel="noopener">
+                Open PDF
+              </a>
+            </div>
+          </object>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

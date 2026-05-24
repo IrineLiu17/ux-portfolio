@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LEA AI Component Creation</title>
+    <style>
+      :root {
+        --ink: #171c27;
+        --muted: #727b8d;
+        --line: rgba(151, 168, 196, 0.28);
+        --blue: #1977ff;
+        --blue-2: #6eb7ff;
+        --cyan: #58f1ff;
+        --pink: #ff5ccf;
+        --paper: #f6f8fb;
+        --card: #ffffff;
+        --night: #090d14;
+        --night-2: #0d244a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-width: 1180px;
+        font-family: "Avenir Next", "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background: #e9edf3;
+      }
+
+      .portfolio-page {
+        width: 1440px;
+        margin: 0 auto;
+        background: var(--paper);
+        overflow: hidden;
+      }
+
+      .hero {
+        position: relative;
+        height: 900px;
+        padding: 76px 132px 0;
+        color: #fff;
+        background:
+          radial-gradient(circle at 74% 34%, rgba(25, 119, 255, 0.22), transparent 26%),
+          radial-gradient(circle at 16% 10%, rgba(61, 139, 255, 0.34), transparent 25%),
+          linear-gradient(180deg, #0d376e 0%, var(--night) 52%, #06080c 100%);
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle, rgba(255, 255, 255, 0.82) 0 1px, transparent 1.6px),
+          radial-gradient(circle, rgba(94, 191, 255, 0.46) 0 1px, transparent 1.8px);
+        background-position:
+          0 0,
+          52px 80px;
+        background-size:
+          180px 150px,
+          260px 220px;
+        opacity: 0.22;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        left: -4%;
+        right: -4%;
+        bottom: 0;
+        height: 118px;
+        background:
+          radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85), rgba(103, 166, 255, 0.35) 48%, transparent 70%),
+          linear-gradient(180deg, transparent 0%, rgba(246, 248, 251, 0.95) 78%, var(--paper) 100%);
+        filter: blur(1px);
+      }
+
+      .top-rule {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 72px;
+        border-top: 1px solid rgba(255, 255, 255, 0.32);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-mark {
+        width: 36px;
+        height: 18px;
+        border: 2px solid currentColor;
+        border-radius: 50%;
+        position: relative;
+      }
+
+      .brand-mark::before,
+      .brand-mark::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: currentColor;
+        transform: translateY(-50%);
+      }
+
+      .brand-mark::before {
+        left: 5px;
+      }
+
+      .brand-mark::after {
+        right: 5px;
+      }
+
+      .application {
+        font-style: italic;
+        font-weight: 700;
+      }
+
+      .application span {
+        display: block;
+        margin-top: -15px;
+        color: rgba(255, 255, 255, 0.16);
+        font-size: 74px;
+        line-height: 0.5;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 2;
+        width: 500px;
+        margin-top: 182px;
+      }
+
+      .eyebrow {
+        margin: 0 0 16px;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 15px;
+        letter-spacing: 0.48em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 74px;
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .hero-copy h2 {
+        margin: 26px 0 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 28px;
+        line-height: 1.45;
+      }
+
+      .hero-copy p.summary {
+        width: 430px;
+        margin: 62px 0 0;
+        color: rgba(255, 255, 255, 0.58);
+        font-size: 16px;
+        line-height: 1.9;
+      }
+
+      .hero-visual {
+        position: absolute;
+        z-index: 3;
+        right: 132px;
+        bottom: 54px;
+        width: 690px;
+        height: 680px;
+      }
+
+      .phone {
+        position: absolute;
+        width: 312px;
+        height: 620px;
+        border: 9px solid #101114;
+        border-radius: 48px;
+        background: #eef5ff;
+        box-shadow:
+          0 35px 70px rgba(0, 0, 0, 0.42),
+          inset 0 0 0 4px rgba(255, 255, 255, 0.55);
+        overflow: hidden;
+      }
+
+      .phone.main {
+        left: 170px;
+        top: 20px;
+        transform: rotate(-7deg);
+      }
+
+      .phone.secondary {
+        right: 34px;
+        top: 86px;
+        transform: rotate(13deg);
+        opacity: 0.92;
+      }
+
+      .notch {
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        width: 92px;
+        height: 26px;
+        border-radius: 18px;
+        background: #07080a;
+        transform: translateX(-50%);
+        z-index: 4;
+      }
+
+      .phone-screen {
+        height: 100%;
+        padding: 44px 18px 22px;
+        background: linear-gradient(180deg, #edf6ff 0%, #ffffff 50%, #f3f6fa 100%);
+      }
+
+      .status {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #161b24;
+        font-weight: 800;
+        font-size: 15px;
+      }
+
+      .screen-title {
+        margin: 28px 0 14px;
+        color: #1a2230;
+        font-size: 30px;
+        font-weight: 900;
+      }
+
+      .quick-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .quick {
+        padding: 10px 8px;
+        border-radius: 18px;
+        background: #fff;
+        color: #2f3b4e;
+        font-size: 11px;
+        font-weight: 800;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(42, 105, 190, 0.14);
+      }
+
+      .quick::before {
+        content: "";
+        display: block;
+        width: 34px;
+        height: 34px;
+        margin: 0 auto 6px;
+        border-radius: 14px;
+        background:
+          radial-gradient(circle at 70% 28%, var(--pink) 0 8px, transparent 9px),
+          linear-gradient(135deg, var(--cyan), var(--blue));
+      }
+
+      .chat-card {
+        margin-top: 12px;
+        padding: 14px;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 16px 36px rgba(29, 68, 122, 0.12);
+      }
+
+      .chat-line {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .bubble {
+        padding: 10px 12px;
+        border-radius: 15px;
+        background: #f0f4fa;
+        color: #334155;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .bubble.blue {
+        background: linear-gradient(135deg, #1678ff, #62b9ff);
+        color: #fff;
+        font-weight: 800;
+      }
+
+      .hanger {
+        width: 96px;
+        height: 68px;
+        margin-left: auto;
+        border-radius: 12px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0)),
+          repeating-linear-gradient(45deg, #0d223b 0 9px, #1b77ff 9px 18px, #ffcf57 18px 27px, #ffffff 27px 36px);
+      }
+
+      .result-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .result {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        gap: 10px;
+        padding: 9px;
+        border-radius: 14px;
+        background: #f6f9fd;
+      }
+
+      .swatch {
+        width: 42px;
+        height: 48px;
+        border-radius: 10px;
+        background:
+          linear-gradient(135deg, #152238, #3c8dff 58%, #d6f5ff);
+      }
+
+      .result strong {
+        display: block;
+        margin-bottom: 3px;
+        font-size: 12px;
+      }
+
+      .result span {
+        display: block;
+        color: #7b8495;
+        font-size: 10px;
+        line-height: 1.35;
+      }
+
+      .match {
+        width: fit-content;
+        margin-top: 5px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #e7f1ff;
+        color: #1669d8;
+        font-size: 10px;
+        font-weight: 900;
+      }
+
+      .bottom-nav {
+        position: absolute;
+        left: 42px;
+        right: 42px;
+        bottom: 20px;
+        height: 52px;
+        border-radius: 28px;
+        background: #20242b;
+      }
+
+      .bottom-nav::before {
+        content: "";
+        position: absolute;
+        inset: 13px 22px;
+        background:
+          radial-gradient(circle, #5ba8ff 0 5px, transparent 6px) 0 0 / 54px 26px repeat-x;
+        opacity: 0.9;
+      }
+
+      .floating-card {
+        position: absolute;
+        z-index: 6;
+        border-radius: 18px;
+        color: #fff;
+        box-shadow: 0 20px 42px rgba(0, 0, 0, 0.28);
+      }
+
+      .upload-card {
+        left: 40px;
+        top: 350px;
+        width: 230px;
+        padding: 20px 22px;
+        background: linear-gradient(135deg, #0d72ff, #5ab8ff);
+      }
+
+      .match-card {
+        right: 0;
+        top: 355px;
+        width: 236px;
+        padding: 18px 20px;
+        background: #1f232b;
+      }
+
+      .floating-card strong {
+        display: block;
+        font-size: 22px;
+        line-height: 1.1;
+      }
+
+      .floating-card span {
+        display: block;
+        margin-top: 8px;
+        color: rgba(255, 255, 255, 0.68);
+        font-size: 14px;
+      }
+
+      .mini-pill {
+        position: absolute;
+        right: -18px;
+        top: -15px;
+        padding: 5px 10px;
+        border: 3px solid #fff;
+        border-radius: 999px;
+        background: #2a3039;
+        font-size: 12px;
+        font-weight: 900;
+        transform: rotate(10deg);
+      }
+
+      .orbit-note {
+        position: absolute;
+        left: 72px;
+        bottom: 48px;
+        z-index: 2;
+        color: rgba(255, 255, 255, 0.16);
+        font-size: 170px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+        color: transparent;
+      }
+
+      .strategy {
+        height: 920px;
+        padding: 70px 132px 86px;
+        background: #f7f9fc;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        border-top: 1px solid #cdd6e5;
+        padding-top: 34px;
+      }
+
+      .section-title {
+        max-width: 720px;
+      }
+
+      .section-title h2 {
+        margin: 42px 0 20px;
+        font-size: 52px;
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .scribble {
+        position: relative;
+        display: inline-block;
+      }
+
+      .scribble::after {
+        content: "";
+        position: absolute;
+        right: -18px;
+        top: -7px;
+        width: 42px;
+        height: 58px;
+        border: 7px solid #1977ff;
+        border-left-color: transparent;
+        border-radius: 50%;
+        transform: rotate(15deg);
+      }
+
+      .section-title p {
+        margin: 0;
+        max-width: 1010px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.9;
+      }
+
+      .framework {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr 1fr 1.1fr;
+        gap: 52px;
+        margin-top: 70px;
+        align-items: center;
+      }
+
+      .column-title {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        margin-bottom: 38px;
+        font-size: 22px;
+        font-weight: 900;
+      }
+
+      .column-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #cdd6e5;
+      }
+
+      .pill-list,
+      .goal-list,
+      .solution-list {
+        display: grid;
+        gap: 24px;
+      }
+
+      .pill,
+      .solution-pill,
+      .need-box {
+        display: grid;
+        place-items: center;
+        min-height: 74px;
+        padding: 16px 20px;
+        border-radius: 24px;
+        background: #ecf2fa;
+        color: #242b36;
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.35;
+        text-align: center;
+      }
+
+      .need-box {
+        min-height: 150px;
+      }
+
+      .goal {
+        display: grid;
+        place-items: center;
+        width: 132px;
+        height: 132px;
+        margin: -10px auto;
+        border-radius: 50%;
+        background: rgba(95, 162, 255, 0.48);
+        font-size: 18px;
+        font-weight: 900;
+        line-height: 1.35;
+        text-align: center;
+      }
+
+      .goal:nth-child(2) {
+        background: rgba(95, 162, 255, 0.62);
+      }
+
+      .connector {
+        position: relative;
+      }
+
+      .connector::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: -40px;
+        width: 34px;
+        border-top: 3px dotted #c2cede;
+      }
+
+      .page-num {
+        margin-top: 52px;
+        font-weight: 900;
+        font-size: 14px;
+      }
+
+      .detail {
+        position: relative;
+        height: 780px;
+        padding: 72px 132px 0;
+        color: #f8fbff;
+        background: #171a1f;
+      }
+
+      .detail .section-head {
+        border-top-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .detail-copy {
+        position: relative;
+        z-index: 2;
+        width: 470px;
+        margin-top: 96px;
+      }
+
+      .detail-copy h2 {
+        margin: 0 0 30px;
+        font-size: 56px;
+      }
+
+      .detail-copy p {
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 18px;
+        line-height: 2;
+      }
+
+      .process-card {
+        width: 410px;
+        margin-top: 56px;
+        padding: 24px;
+        border-radius: 20px;
+        background: linear-gradient(135deg, #1c7dff, #83c8ff);
+      }
+
+      .process-card h3 {
+        margin: 0 0 16px;
+        font-size: 30px;
+      }
+
+      .process-card .rows {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .process-card span {
+        padding: 16px 12px;
+        border-radius: 15px;
+        background: rgba(255, 255, 255, 0.88);
+        color: #263244;
+        font-weight: 800;
+        text-align: center;
+      }
+
+      .board-wrap {
+        position: absolute;
+        right: 84px;
+        top: 168px;
+        width: 680px;
+        transform: rotate(-1deg);
+      }
+
+      .board-wrap img {
+        width: 100%;
+        border-radius: 24px;
+        box-shadow: 0 34px 68px rgba(0, 0, 0, 0.36);
+      }
+
+      .board-wrap::before {
+        content: "LEA";
+        position: absolute;
+        left: -80px;
+        bottom: -82px;
+        color: transparent;
+        font-size: 220px;
+        font-weight: 900;
+        letter-spacing: 0.04em;
+        -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+        z-index: -1;
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .portfolio-page {
+          width: 1440px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="portfolio-page">
+      <section class="hero" aria-label="LEA project cover">
+        <div class="top-rule">
+          <div class="brand"><span class="brand-mark"></span>LEA</div>
+          <div class="application">Application<span>”</span></div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">AI COMPONENT CREATION</p>
+          <h1>LEA 智能物料创建</h1>
+          <h2>从吊牌图片到结构化 Component Data</h2>
+          <p class="summary">
+            为服装开发与物料管理团队设计一套可确认、可追溯、可防错的 AI 协作流程，
+            帮助用户从图片或文本中快速识别面料规格，并在创建前发现相似组件。
+          </p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="phone secondary">
+            <div class="notch"></div>
+            <div class="phone-screen">
+              <div class="status"><span>9:41</span><span>LEA</span></div>
+              <div class="screen-title">Create by text</div>
+              <div class="chat-card">
+                <div class="chat-line">
+                  <div class="bubble blue">87% recycled polyester + 150 denier + single jersey</div>
+                </div>
+                <div class="chat-line">
+                  <div class="bubble">Please confirm the extracted component details before creation.</div>
+                </div>
+                <div class="result-list">
+                  <div class="result">
+                    <div class="swatch"></div>
+                    <div>
+                      <strong>LF-P24060</strong>
+                      <span>LEFEI TEXTILE - Fabric</span>
+                      <div class="match">96% match</div>
+                    </div>
+                  </div>
+                  <div class="result">
+                    <div class="swatch"></div>
+                    <div>
+                      <strong>SLK106987</strong>
+                      <span>AARTI INTERNATIONAL LTD.</span>
+                      <div class="match">92% match</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="bottom-nav"></div>
+            </div>
+          </div>
+
+          <div class="phone main">
+            <div class="notch"></div>
+            <div class="phone-screen">
+              <div class="status"><span>9:41</span><span>AI Generated</span></div>
+              <div class="screen-title">Morning Irine!</div>
+              <div class="quick-row">
+                <div class="quick">Hanger</div>
+                <div class="quick">Text</div>
+                <div class="quick">Match</div>
+              </div>
+              <div class="chat-card">
+                <div class="chat-line">
+                  <div class="hanger"></div>
+                </div>
+                <div class="chat-line">
+                  <div class="bubble">Please confirm you want to find components with this fabric specification.</div>
+                </div>
+                <div class="result-list">
+                  <div class="result">
+                    <div class="swatch"></div>
+                    <div>
+                      <strong>SLK106425</strong>
+                      <span>87% RECYCLED POLYESTER, 13% RECYCLED ELASTANE</span>
+                      <div class="match">Best match · 96%</div>
+                    </div>
+                  </div>
+                  <div class="result">
+                    <div class="swatch"></div>
+                    <div>
+                      <strong>New component</strong>
+                      <span>Created under LK2345. Continue adding details.</span>
+                      <div class="match">SLK234567</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="bottom-nav"></div>
+            </div>
+          </div>
+
+          <div class="floating-card upload-card">
+            <strong>Upload hanger</strong>
+            <span>Image OCR + material extraction</span>
+          </div>
+          <div class="floating-card match-card">
+            <div class="mini-pill">96%</div>
+            <strong>Duplicate check</strong>
+            <span>Surface similar components before creation</span>
+          </div>
+        </div>
+        <div class="orbit-note">LEA</div>
+      </section>
+
+      <section class="strategy" aria-label="Design goals and strategy">
+        <div class="section-head">
+          <div class="brand"><span class="brand-mark"></span>LEA</div>
+          <div class="application">Application<span>”</span></div>
+        </div>
+
+        <div class="section-title">
+          <h2><span class="scribble">设计目标与策略</span></h2>
+          <p>
+            从真实工作流出发，我把 AI 能力拆成可被用户理解和控制的步骤：先帮助用户提取信息，
+            再让用户确认，再通过相似匹配降低重复创建风险，最后才进入组件创建与补全。
+          </p>
+        </div>
+
+        <div class="framework">
+          <div>
+            <div class="column-title">用户阻力</div>
+            <div class="pill-list">
+              <div class="pill">吊牌信息难识别</div>
+              <div class="pill">规格字段复杂</div>
+              <div class="pill">重复创建风险高</div>
+              <div class="pill">不敢完全相信 AI</div>
+            </div>
+          </div>
+
+          <div class="connector">
+            <div class="column-title">产品诉求</div>
+            <div class="need-box">把非结构化图片与文本<br />转成可创建的 Component Data</div>
+          </div>
+
+          <div class="connector">
+            <div class="column-title">设计目标</div>
+            <div class="goal-list">
+              <div class="goal">降低<br />录入成本</div>
+              <div class="goal">建立<br />AI 信任</div>
+              <div class="goal">减少<br />重复数据</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="column-title">设计方案</div>
+            <div class="solution-list">
+              <div class="solution-pill">图片/文本双入口</div>
+              <div class="solution-pill">创建前确认机制</div>
+              <div class="solution-pill">相似组件匹配度</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-num">01 / 03 PAGE</div>
+      </section>
+
+      <section class="detail" aria-label="Workflow detail">
+        <div class="section-head">
+          <div class="brand"><span class="brand-mark"></span>LEA</div>
+          <div class="application">Application<span>”</span></div>
+        </div>
+
+        <div class="detail-copy">
+          <h2><span class="scribble">核心流程</span></h2>
+          <p>
+            这不是让 AI 直接替用户创建数据，而是在关键节点安排用户确认，
+            让 AI 负责提取、匹配和建议，让用户保留最终判断权。
+          </p>
+
+          <div class="process-card">
+            <h3>Human-in-the-loop</h3>
+            <div class="rows">
+              <span>Upload</span>
+              <span>Extract</span>
+              <span>Confirm</span>
+              <span>Match</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <img src="./assets/lea-figma-overview.png" alt="LEA chatbot workflow frames from Figma" />
+        </div>
+
+        <div class="page-num">02 / 03 PAGE</div>
+      </section>
+    </main>
+  </body>
+</html>
